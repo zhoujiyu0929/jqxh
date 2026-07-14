@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深圳市九曲星河科技有限公司 - 跨境电商全链路数字化平台</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Font Awesome 6.4.0 - 主CDN: Cloudflare (国内稳定) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- 备用CDN: jsdelivr -->
+<script>
+(function() {
+  var fa = document.querySelector('link[href*="font-awesome"]');
+  if (fa) {
+    fa.onerror = function() {
+      var fallback = document.createElement('link');
+      fallback.rel = 'stylesheet';
+      fallback.href = 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css';
+      fallback.integrity = 'sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==';
+      fallback.crossOrigin = 'anonymous';
+      fallback.referrerPolicy = 'no-referrer';
+      document.head.appendChild(fallback);
+    };
+    // 如果 3 秒后还没加载，手动触发 fallback
+    setTimeout(function() {
+      var sheets = document.styleSheets;
+      var loaded = false;
+      try {
+        for (var i = 0; i < sheets.length; i++) {
+          if (sheets[i].href && sheets[i].href.indexOf('font-awesome') > -1) {
+            try { if (sheets[i].cssRules) loaded = true; } catch(e) {}
+          }
+        }
+      } catch(e) {}
+      if (!loaded && fa.onerror) fa.onerror();
+    }, 3000);
+  }
+})();
+</script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#165DFF',
+        'primary-dark': '#0E4EDD',
+        'primary-light': '#E8F0FF',
+        dark: '#0F172A',
+        light: '#F9FAFB',
+        accent: '#06B6D4'
+      },
+      fontFamily: {
+        sans: ['Inter','system-ui','sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style type="text/tailwindcss">
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg,#165DFF,#0F172A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .card-hover {
+    transition: all .3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(22,93,255,0.12);
+  }
+  .hero-bg {
+    background: linear-gradient(135deg, #0F172A 0%, #165DFF 60%, #0E4EDD 100%);
+  }
+  .grid-pattern {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.6s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .marquee-track {
+    animation: marquee 20s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .glass {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+}
+</style>
+</head>
+<body class="bg-white text-dark">
+
+<!-- 导航 -->
+<nav class="fixed w-full bg-white/95 backdrop-blur shadow-sm z-50 top-0">
+<div class="container mx-auto px-6 py-3 flex items-center">
+<a class="text-lg font-bold flex items-center gap-2 shrink-0">
+<i class="fa-solid fa-globe text-primary text-xl"></i>
+<span class="text-gradient">九曲星河科技</span>
+</a>
+<div class="hidden md:flex gap-7 text-sm items-center ml-auto">
+<a href="#home" class="hover:text-primary transition font-medium">首页</a>
+<a href="#about" class="hover:text-primary transition font-medium">关于我们</a>
+<a href="#business" class="hover:text-primary transition font-medium">核心业务</a>
+<a href="#process" class="hover:text-primary transition font-medium">服务流程</a>
+<a href="#cases" class="hover:text-primary transition font-medium">客户案例</a>
+<a href="#faq" class="hover:text-primary transition font-medium">常见问题</a>
+<a href="#contact" class="hover:text-primary transition font-medium">联系我们</a>
+</div>
+<a href="#contact" class="md:hidden text-primary ml-auto">
+<i class="fa-solid fa-bars text-xl"></i>
+</a>
+</div>
+</nav>
+
+<!-- ===== 首页 Hero ===== -->
+<section id="home" class="pt-28 pb-20 hero-bg text-white relative overflow-hidden">
+<div class="absolute inset-0 grid-pattern"></div>
+<!-- 装饰光斑 -->
+<div class="absolute top-20 right-10 w-72 h-72 bg-primary/30 rounded-full blur-3xl"></div>
+<div class="absolute bottom-10 left-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl"></div>
+
+<div class="container mx-auto px-6 relative">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<!-- 左侧文案 -->
+<div class="text-center md:text-left">
+<div class="inline-flex items-center gap-2 glass px-4 py-1.5 rounded-full text-xs mb-6">
+<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+2026 跨境电商数字化转型 · 火热进行中
+</div>
+<h1 class="text-[clamp(1.8rem,4.5vw,3.2rem)] font-bold leading-tight mb-5">
+跨境电商<br>全链路数字化平台
+</h1>
+<p class="text-white/80 max-w-lg mx-auto md:mx-0 mb-8 text-base leading-relaxed">
+为跨境电商企业提供<strong class="text-white">选品 · 运营 · 物流 · 数据</strong>一站式数字化解决方案，
+覆盖东南亚多站点，助力品牌高效出海。
+</p>
+<div class="flex flex-wrap gap-4 justify-center md:justify-start mb-10">
+<a href="#contact" class="bg-white text-primary px-7 py-3.5 rounded-full font-semibold hover:scale-105 transition shadow-lg">
+<i class="fa-solid fa-rocket mr-2"></i>立即咨询
+</a>
+</div>
+<!-- 关键数据 -->
+<div class="grid grid-cols-4 gap-4 max-w-lg mx-auto md:mx-0">
+<div>
+<div class="text-2xl md:text-3xl font-bold">150+</div>
+<div class="text-xs text-white/60 mt-1">在售SKU</div>
+</div>
+<div>
+<div class="text-2xl md:text-3xl font-bold">3</div>
+<div class="text-xs text-white/60 mt-1">运营站点</div>
+</div>
+<div>
+<div class="text-2xl md:text-3xl font-bold">10+</div>
+<div class="text-xs text-white/60 mt-1">合作渠道</div>
+</div>
+<div>
+<div class="text-2xl md:text-3xl font-bold">99.9%</div>
+<div class="text-xs text-white/60 mt-1">系统可用率</div>
+</div>
+</div>
+</div>
+
+<!-- 右侧可视化卡片 -->
+<div class="hidden md:flex justify-center relative">
+<div class="relative w-full max-w-md">
+<!-- 主面板 -->
+<div class="glass rounded-2xl p-6 shadow-2xl">
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-red-400 rounded-full"></div>
+<div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+<div class="w-3 h-3 bg-green-400 rounded-full"></div>
+</div>
+<span class="text-xs text-white/50">九曲星河运营看板</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/70">今日订单</span>
+<span class="text-green-400 font-bold">+24.5%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-green-400 to-accent rounded-full" style="width:75%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/70">本月GMV</span>
+<span class="text-blue-400 font-bold">$12,580</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-blue-400 to-primary rounded-full" style="width:65%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/70">利润率</span>
+<span class="text-yellow-400 font-bold">25.3%</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full" style="width:50%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1.5">
+<span class="text-white/70">广告ROAS</span>
+<span class="text-purple-400 font-bold">3.2x</span>
+</div>
+<div class="h-2 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-purple-400 to-pink-400 rounded-full" style="width:80%"></div>
+</div>
+</div>
+</div>
+<div class="mt-5 pt-4 border-t border-white/10 flex justify-between text-xs">
+<div class="text-white/50"><i class="fa-solid fa-globe mr-1"></i>MY · PH · SG</div>
+<div class="text-white/50"><i class="fa-solid fa-clock mr-1"></i>实时更新</div>
+</div>
+</div>
+<!-- 浮动小卡片 -->
+<div class="absolute -top-5 -right-5 glass rounded-xl p-3 shadow-lg animate-float">
+<div class="text-2xl text-green-400"><i class="fa-solid fa-arrow-trend-up"></i></div>
+<div class="text-xs text-white/70 mt-1">订单↑</div>
+</div>
+<div class="absolute -bottom-5 -left-5 glass rounded-xl p-3 shadow-lg animate-float" style="animation-delay:1s">
+<div class="text-2xl text-yellow-400"><i class="fa-solid fa-coins"></i></div>
+<div class="text-xs text-white/70 mt-1">利润↑</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 合作伙伴/平台滚动条 ===== -->
+<section class="py-8 bg-white border-b border-gray-100">
+<div class="container mx-auto px-6">
+<p class="text-center text-xs text-gray-400 mb-4 uppercase tracking-widest">覆盖主流跨境电商平台</p>
+<div class="overflow-hidden">
+<div class="flex gap-12 marquee-track items-center whitespace-nowrap">
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-solid fa-shopping-bag mr-2"></i>Shopee</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-brands fa-tiktok mr-2"></i>TikTok Shop</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-solid fa-store mr-2"></i>Lazada</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-brands fa-amazon mr-2"></i>Amazon</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-brands fa-ebay mr-2"></i>eBay</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-solid fa-truck mr-2"></i>1688</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-solid fa-shopping-bag mr-2"></i>Shopee</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-brands fa-tiktok mr-2"></i>TikTok Shop</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-solid fa-store mr-2"></i>Lazada</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-brands fa-amazon mr-2"></i>Amazon</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-brands fa-ebay mr-2"></i>eBay</span>
+<span class="text-xl font-bold text-gray-300 hover:text-primary transition cursor-pointer"><i class="fa-solid fa-truck mr-2"></i>1688</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 关于我们 ===== -->
+<section id="about" class="py-20 bg-light">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-2 text-gradient">关于九曲星河科技</h2>
+<div class="w-12 h-1 bg-primary mx-auto mb-6"></div>
+<p class="max-w-2xl mx-auto text-gray-600 leading-relaxed">
+深圳市九曲星河科技有限公司，专注跨境电商技术服务与平台研发，
+致力于为企业提供<strong class="text-dark">稳定、高效、可扩展</strong>的全球化电商解决方案。
+从选品到履约，从数据到决策，全链路数字化赋能。
+</p>
+</div>
+<div class="grid md:grid-cols-4 gap-5">
+<div class="p-6 bg-white rounded-xl shadow-sm card-hover text-center">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fa-solid fa-globe text-primary text-xl"></i>
+</div>
+<h3 class="font-bold mb-2">全球布局</h3>
+<p class="text-sm text-gray-500">覆盖东南亚主流跨境电商市场，多站点协同运营</p>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm card-hover text-center">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fa-solid fa-shield-halved text-primary text-xl"></i>
+</div>
+<h3 class="font-bold mb-2">技术安全</h3>
+<p class="text-sm text-gray-500">稳定系统架构，保障数据安全与业务连续性</p>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm card-hover text-center">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fa-solid fa-lightbulb text-primary text-xl"></i>
+</div>
+<h3 class="font-bold mb-2">专业服务</h3>
+<p class="text-sm text-gray-500">一对一技术支持，持续迭代优化系统</p>
+</div>
+<div class="p-6 bg-white rounded-xl shadow-sm card-hover text-center">
+<div class="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+<i class="fa-solid fa-chart-line text-primary text-xl"></i>
+</div>
+<h3 class="font-bold mb-2">数据驱动</h3>
+<p class="text-sm text-gray-500">实时数据采集分析，辅助运营决策</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 核心业务 ===== -->
+<section id="business" class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-2 text-gradient">核心业务</h2>
+<div class="w-12 h-1 bg-primary mx-auto mb-6"></div>
+<p class="text-gray-500">六大业务模块，覆盖跨境电商全链路</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<!-- 1 -->
+<div class="bg-white p-7 rounded-xl shadow-sm card-hover border border-gray-50">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+<i class="fa-solid fa-store text-primary text-lg"></i>
+</div>
+<h3 class="font-bold mb-2 text-lg">跨境电商平台</h3>
+<p class="text-sm text-gray-500 mb-4">自主研发跨境电商运营系统，支持多店铺、多平台、多语言管理</p>
+<ul class="text-xs text-gray-400 space-y-1.5">
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>多店铺统一管理</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>订单自动同步</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>Shopee API 深度对接</li>
+</ul>
+</div>
+<!-- 2 -->
+<div class="bg-white p-7 rounded-xl shadow-sm card-hover border border-gray-50">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+<i class="fa-solid fa-magnifying-glass-chart text-primary text-lg"></i>
+</div>
+<h3 class="font-bold mb-2 text-lg">智能选品引擎</h3>
+<p class="text-sm text-gray-500 mb-4">大数据驱动的选品工具，蓝海品类挖掘，竞品实时监控</p>
+<ul class="text-xs text-gray-400 space-y-1.5">
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>红蓝海品类分析</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>竞品价格监控</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>NLP痛点分析</li>
+</ul>
+</div>
+<!-- 3 -->
+<div class="bg-white p-7 rounded-xl shadow-sm card-hover border border-gray-50">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+<i class="fa-solid fa-truck-fast text-primary text-lg"></i>
+</div>
+<h3 class="font-bold mb-2 text-lg">全球物流体系</h3>
+<p class="text-sm text-gray-500 mb-4">整合头程、尾程、海外仓资源，降低物流成本</p>
+<ul class="text-xs text-gray-400 space-y-1.5">
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>多运单成本分摊</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>海外仓一件代发</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>物流时效追踪</li>
+</ul>
+</div>
+<!-- 4 -->
+<div class="bg-white p-7 rounded-xl shadow-sm card-hover border border-gray-50">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+<i class="fa-solid fa-chart-line text-primary text-lg"></i>
+</div>
+<h3 class="font-bold mb-2 text-lg">数据智能运营</h3>
+<p class="text-sm text-gray-500 mb-4">大数据分析、流量监控、运营优化一体化服务</p>
+<ul class="text-xs text-gray-400 space-y-1.5">
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>利润实时核算</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>热销排行榜</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>汇率自动换算</li>
+</ul>
+</div>
+<!-- 5 -->
+<div class="bg-white p-7 rounded-xl shadow-sm card-hover border border-gray-50">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+<i class="fa-solid fa-bullhorn text-primary text-lg"></i>
+</div>
+<h3 class="font-bold mb-2 text-lg">广告投放优化</h3>
+<p class="text-sm text-gray-500 mb-4">精准关键词广告管理，ROI实时追踪与自动优化</p>
+<ul class="text-xs text-gray-400 space-y-1.5">
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>关键词矩阵覆盖</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>ROAS实时监控</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>大促广告策略</li>
+</ul>
+</div>
+<!-- 6 -->
+<div class="bg-white p-7 rounded-xl shadow-sm card-hover border border-gray-50">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+<i class="fa-solid fa-headset text-primary text-lg"></i>
+</div>
+<h3 class="font-bold mb-2 text-lg">客服售后系统</h3>
+<p class="text-sm text-gray-500 mb-4">多语言智能客服，评价管理，纠纷处理全流程</p>
+<ul class="text-xs text-gray-400 space-y-1.5">
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>多语言自动回复</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>评价监控管理</li>
+<li><i class="fa-solid fa-check text-green-400 mr-1.5"></i>售后纠纷处理</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 服务流程 ===== -->
+<section id="process" class="py-20 bg-light">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-2 text-gradient">服务流程</h2>
+<div class="w-12 h-1 bg-primary mx-auto mb-6"></div>
+<p class="text-gray-500">从咨询到上线，4步快速启动</p>
+</div>
+<div class="grid md:grid-cols-4 gap-6 relative">
+<!-- 连接线 -->
+<div class="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary/30 via-primary/50 to-primary/30"></div>
+<!-- Step 1 -->
+<div class="text-center relative">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-md flex items-center justify-center mx-auto mb-4 relative z-10 card-hover">
+<i class="fa-solid fa-comments text-primary text-2xl"></i>
+</div>
+<div class="text-xs text-primary font-bold mb-1">STEP 01</div>
+<h3 class="font-bold mb-1">需求咨询</h3>
+<p class="text-xs text-gray-500 px-2">了解业务需求，制定数字化方案</p>
+</div>
+<!-- Step 2 -->
+<div class="text-center relative">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-md flex items-center justify-center mx-auto mb-4 relative z-10 card-hover">
+<i class="fa-solid fa-pen-ruler text-primary text-2xl"></i>
+</div>
+<div class="text-xs text-primary font-bold mb-1">STEP 02</div>
+<h3 class="font-bold mb-1">方案设计</h3>
+<p class="text-xs text-gray-500 px-2">定制系统架构与运营策略</p>
+</div>
+<!-- Step 3 -->
+<div class="text-center relative">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-md flex items-center justify-center mx-auto mb-4 relative z-10 card-hover">
+<i class="fa-solid fa-code text-primary text-2xl"></i>
+</div>
+<div class="text-xs text-primary font-bold mb-1">STEP 03</div>
+<h3 class="font-bold mb-1">系统部署</h3>
+<p class="text-xs text-gray-500 px-2">平台搭建、数据迁移、测试上线</p>
+</div>
+<!-- Step 4 -->
+<div class="text-center relative">
+<div class="w-16 h-16 bg-white rounded-2xl shadow-md flex items-center justify-center mx-auto mb-4 relative z-10 card-hover">
+<i class="fa-solid fa-rocket text-primary text-2xl"></i>
+</div>
+<div class="text-xs text-primary font-bold mb-1">STEP 04</div>
+<h3 class="font-bold mb-1">运营赋能</h3>
+<p class="text-xs text-gray-500 px-2">持续优化，数据驱动增长</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 客户案例 ===== -->
+<section id="cases" class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-2 text-gradient">服务案例</h2>
+<div class="w-12 h-1 bg-primary mx-auto mb-6"></div>
+<p class="text-gray-500">真实数据，见证增长</p>
+</div>
+<div class="grid md:grid-cols-3 gap-6">
+<!-- Case 1 -->
+<div class="bg-gradient-to-br from-primary-light to-white p-6 rounded-xl border border-primary/10 card-hover">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<i class="fa-solid fa-shopping-bag text-primary"></i>
+</div>
+<div>
+<h3 class="font-bold text-sm">盲盒潮玩出海</h3>
+<span class="text-xs text-gray-400">Shopee · MY/PH/SG</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 mb-4">3站点同步运营，150+SKU上架，系统化管理订单与利润</p>
+<div class="flex gap-4 text-xs">
+<div>
+<div class="text-primary font-bold text-lg">150+</div>
+<div class="text-gray-400">在售SKU</div>
+</div>
+<div>
+<div class="text-primary font-bold text-lg">3</div>
+<div class="text-gray-400">运营站点</div>
+</div>
+<div>
+<div class="text-primary font-bold text-lg">25%</div>
+<div class="text-gray-400">平均利润率</div>
+</div>
+</div>
+</div>
+<!-- Case 2 -->
+<div class="bg-gradient-to-br from-primary-light to-white p-6 rounded-xl border border-primary/10 card-hover">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<i class="fa-solid fa-chart-line text-primary"></i>
+</div>
+<div>
+<h3 class="font-bold text-sm">数据运营系统</h3>
+<span class="text-xs text-gray-400">Flask + SQLite</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 mb-4">自研运营看板，订单管理、利润统计、热销排行、汇率配置一站式</p>
+<div class="flex gap-4 text-xs">
+<div>
+<div class="text-primary font-bold text-lg">99.9%</div>
+<div class="text-gray-400">系统可用率</div>
+</div>
+<div>
+<div class="text-primary font-bold text-lg">50+</div>
+<div class="text-gray-400">订单/日</div>
+</div>
+<div>
+<div class="text-primary font-bold text-lg">实时</div>
+<div class="text-gray-400">利润核算</div>
+</div>
+</div>
+</div>
+<!-- Case 3 -->
+<div class="bg-gradient-to-br from-primary-light to-white p-6 rounded-xl border border-primary/10 card-hover">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<i class="fa-solid fa-magnifying-glass text-primary"></i>
+</div>
+<div>
+<h3 class="font-bold text-sm">智能选品工具</h3>
+<span class="text-xs text-gray-400">Vue3 + Element Plus</span>
+</div>
+</div>
+<p class="text-sm text-gray-500 mb-4">自动化选品系统，爬虫采集、蓝海算法、NLP痛点分析全链路</p>
+<div class="flex gap-4 text-xs">
+<div>
+<div class="text-primary font-bold text-lg">自动</div>
+<div class="text-gray-400">数据爬取</div>
+</div>
+<div>
+<div class="text-primary font-bold text-lg">AI</div>
+<div class="text-gray-400">蓝海分析</div>
+</div>
+<div>
+<div class="text-primary font-bold text-lg">NLP</div>
+<div class="text-gray-400">痛点挖掘</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 为什么选择我们 ===== -->
+<section class="py-20 bg-dark text-white relative overflow-hidden">
+<div class="absolute inset-0 grid-pattern opacity-30"></div>
+<div class="container mx-auto px-6 relative">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-2">为什么选择九曲星河</h2>
+<div class="w-12 h-1 bg-accent mx-auto mb-6"></div>
+<p class="text-white/60">不只是技术供应商，更是你的跨境电商增长伙伴</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="text-center">
+<div class="text-4xl font-bold text-accent mb-2">10<span class="text-xl">年+</span></div>
+<p class="text-white/60 text-sm">跨境电商技术沉淀</p>
+</div>
+<div class="text-center">
+<div class="text-4xl font-bold text-accent mb-2">150<span class="text-xl">+</span></div>
+<p class="text-white/60 text-sm">在售SKU运营经验</p>
+</div>
+<div class="text-center">
+<div class="text-4xl font-bold text-accent mb-2">7×24<span class="text-xl">h</span></div>
+<p class="text-white/60 text-sm">技术支持响应</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 常见问题 ===== -->
+<section id="faq" class="py-20 bg-light">
+<div class="container mx-auto px-6">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-2 text-gradient">常见问题</h2>
+<div class="w-12 h-1 bg-primary mx-auto mb-6"></div>
+</div>
+<div class="max-w-3xl mx-auto space-y-4">
+<!-- FAQ 1 -->
+<details class="bg-white rounded-xl shadow-sm group" open>
+<summary class="p-5 cursor-pointer flex justify-between items-center font-medium text-sm list-none">
+<span><i class="fa-solid fa-question-circle text-primary mr-2"></i>九曲星河的系统支持哪些跨境电商平台？</span>
+<i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+</summary>
+<div class="px-5 pb-5 text-sm text-gray-500 leading-relaxed">
+目前深度对接 Shopee（马来西亚/菲律宾/新加坡等站点），同时支持 TikTok Shop、Lazada 等主流平台的数据接入。系统可灵活扩展，根据业务需求对接更多平台。
+</div>
+</details>
+<!-- FAQ 2 -->
+<details class="bg-white rounded-xl shadow-sm group">
+<summary class="p-5 cursor-pointer flex justify-between items-center font-medium text-sm list-none">
+<span><i class="fa-solid fa-question-circle text-primary mr-2"></i>系统部署需要多长时间？</span>
+<i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+</summary>
+<div class="px-5 pb-5 text-sm text-gray-500 leading-relaxed">
+标准版系统通常 3-5 个工作日完成部署，定制化需求根据复杂度评估周期。部署完成后提供一对一培训，确保团队快速上手。
+</div>
+</details>
+<!-- FAQ 3 -->
+<details class="bg-white rounded-xl shadow-sm group">
+<summary class="p-5 cursor-pointer flex justify-between items-center font-medium text-sm list-none">
+<span><i class="fa-solid fa-question-circle text-primary mr-2"></i>系统是否支持多店铺管理？</span>
+<i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+</summary>
+<div class="px-5 pb-5 text-sm text-gray-500 leading-relaxed">
+支持。系统设计之初就考虑了多店铺、多站点、多币种的场景，可统一管理所有店铺的订单、库存、利润数据，支持按店铺、按月份统计分析。
+</div>
+</details>
+<!-- FAQ 4 -->
+<details class="bg-white rounded-xl shadow-sm group">
+<summary class="p-5 cursor-pointer flex justify-between items-center font-medium text-sm list-none">
+<span><i class="fa-solid fa-question-circle text-primary mr-2"></i>管理后台如何访问？数据安全吗？</span>
+<i class="fa-solid fa-chevron-down text-gray-400 transition-transform group-open:rotate-180"></i>
+</summary>
+<div class="px-5 pb-5 text-sm text-gray-500 leading-relaxed">
+管理后台通过专属账号密码登录，数据存储采用加密方案，系统部署在本地服务器或私有云上，完全自主可控。支持权限分级管理，保障数据安全。
+</div>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ===== 联系我们 CTA ===== -->
+<section id="contact" class="py-20 bg-white">
+<div class="container mx-auto px-6">
+<div class="max-w-4xl mx-auto bg-gradient-to-br from-primary to-primary-dark rounded-3xl p-10 md:p-14 text-white text-center relative overflow-hidden">
+<div class="absolute inset-0 grid-pattern opacity-30"></div>
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+<div class="relative">
+<h2 class="text-3xl font-bold mb-3">开启你的跨境电商数字化之旅</h2>
+<p class="text-white/80 mb-8 max-w-xl mx-auto">无论你是刚起步还是已有规模，我们都能为你提供合适的数字化解决方案</p>
+<div class="flex flex-wrap gap-4 justify-center mb-8">
+<a href="tel:400-888-9999" class="bg-white text-primary px-7 py-3.5 rounded-full font-semibold hover:scale-105 transition shadow-lg">
+<i class="fa-solid fa-phone mr-2"></i>电话咨询
+</a>
+</div>
+<div class="grid md:grid-cols-3 gap-6 pt-8 border-t border-white/20">
+<div class="text-left">
+<div class="text-white/50 text-xs mb-1"><i class="fa-solid fa-map-marker-alt mr-1.5"></i>公司地址</div>
+<div class="text-sm font-medium">深圳市南山区科技园</div>
+</div>
+<div class="text-left">
+<div class="text-white/50 text-xs mb-1"><i class="fa-solid fa-phone mr-1.5"></i>联系电话</div>
+<div class="text-sm font-medium">400-888-9999</div>
+</div>
+<div class="text-left">
+<div class="text-white/50 text-xs mb-1"><i class="fa-solid fa-envelope mr-1.5"></i>邮箱</div>
+<div class="text-sm font-medium">jiyuzhou0929@163.com</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ===== 页脚 ===== -->
+<footer class="bg-dark text-white py-10">
+<div class="container mx-auto px-6">
+<div class="grid md:grid-cols-4 gap-8 mb-8">
+<div class="md:col-span-2">
+<div class="flex items-center gap-2 mb-3">
+<i class="fa-solid fa-globe text-primary text-xl"></i>
+<span class="text-lg font-bold">九曲星河科技</span>
+</div>
+<p class="text-sm text-white/50 max-w-xs leading-relaxed">
+专注跨境电商技术服务与平台研发，为企业提供全链路数字化解决方案。
+</p>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-3">快速导航</h4>
+<ul class="space-y-2 text-sm text-white/50">
+<li><a href="#home" class="hover:text-primary transition">首页</a></li>
+<li><a href="#about" class="hover:text-primary transition">关于我们</a></li>
+<li><a href="#business" class="hover:text-primary transition">核心业务</a></li>
+<li><a href="#faq" class="hover:text-primary transition">常见问题</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-sm font-bold mb-3">联系方式</h4>
+<ul class="space-y-2 text-sm text-white/50">
+<li><i class="fa-solid fa-map-marker-alt mr-2"></i>深圳市南山区科技园</li>
+<li><i class="fa-solid fa-phone mr-2"></i>400-888-9999</li>
+<li><i class="fa-solid fa-envelope mr-2"></i>jiyuzhou0929@163.com</li>
+
+</div>
+</ul>
+</div>
+</div>
+<div class="pt-6 border-t border-white/10 text-center text-xs text-white/40">
+<p>&copy; 2026 深圳市九曲星河科技有限公司 版权所有 | 粤ICP备XXXXXXXX号</p> 
+
+<a href="#" onclick="alert('管理后台入口（暂定跳转）');return false;"> <p class="fa-solid fa-gauge-high mr-1" /> </a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
